@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senai Games Marketplace</title>
+    <style>
+        /* Estilos globais */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* Cabeçalho */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            color: #ff5722; /* Cor de destaque para o logo */
+        }
+        
+        /* Cor da parte "Senai" do logo */
+        .header-logo .senai-text {
+            color: #007bff; /* Azul para "Senai" */
+        }
+
+        .header-nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+            padding: 5px 0;
+        }
+        
+        .header-nav a.active {
+            font-weight: bold;
+            border-bottom: 2px solid #333;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 40px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            background-color: #f0f0f0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-profile {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 15px;
+        }
+
+        /* Ícones - Substituído por texto para simplicidade */
+        .header-right span {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        
+        /* Conteúdo principal */
+        .main-container {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Barra lateral de filtros */
+        .sidebar {
+            width: 250px;
+            padding: 10px;
+        }
+
+        .filter-section h4 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .filter-section .clear-btn {
+            float: right;
+            font-size: 0.8rem;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        .filter-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .filter-item {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .filter-item input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        /* Conteúdo principal de jogos */
+        .games-content {
+            flex-grow: 1;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .top-bar h2 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .results-count {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .sort-tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 10px;
+        }
+
+        .sort-tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .sort-tab.active {
+            font-weight: bold;
+            color: #000;
+            border-bottom: 2px solid #000;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .tag-item {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Grid de Cards */
+        .game-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .game-card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-card-content {
+            padding: 15px;
+        }
+
+        .game-card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+        }
+
+        .game-card-creator {
+            font-size: 0.9rem;
+            color: #777;
+            margin: 0 0 10px 0;
+        }
+
+        .game-card-info {
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <span class="header-logo"><span class="senai-text">Senai</span> Games</span>
+            <nav class="header-nav">
+                <a href="#" class="active">seja membro</a>
+                <a href="#">cadastre GDD</a>
+                <a href="#">jogar</a>
+            </nav>
+        </div>
+        <div class="search-container">
+            <input type="search" class="search-input" placeholder="Search for games, jams, tags or creators">
+        </div>
+        <div class="header-right">
+            <span>🔔</span>
+            <span>💬</span>
+            <span class="user-profile">romulodf-cesar</span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h4>FILTER RESULTS <span class="clear-btn">(Clear)</span></h4>
+            </div>
+            <hr>
+            <div class="filter-section">
+                <h4>Platform</h4>
+                <ul class="filter-list">
+                    <li class="filter-item"><input type="checkbox" checked> Play in browser</li>
+                    <li class="filter-item"><input type="checkbox"> More Options</li>
+                </ul>
+            </div>
+            <hr>
+            <div class="filter-section">
+                <h4>Price</h4>
+                <ul class="filter-list">
+                    <li class="filter-item"><input type="checkbox" checked> Free</li>
+                    <li class="filter-item"><input type="checkbox"> On Sale</li>
+                    <li class="filter-item"><input type="checkbox"> Paid</li>
+                    <li class="filter-item"><input type="checkbox"> $5 or less</li>
+                    <li class="filter-item"><input type="checkbox"> $15 or less</li>
+                </ul>
+            </div>
+            <hr>
+            <div class="filter-section">
+                <h4>When</h4>
+                <ul class="filter-list">
+                    <li class="filter-item"><input type="checkbox"> Last Day</li>
+                    <li class="filter-item"><input type="checkbox"> Last 7 days</li>
+                    <li class="filter-item"><input type="checkbox"> Last 30 days</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="games-content">
+            <div class="top-bar">
+                <h2>Top Games <select><option>for Web</option></select></h2>
+                <span class="results-count">(539,671 results)</span>
+            </div>
+
+            <div class="sort-tabs">
+                <div class="sort-tab active">Popular</div>
+                <div class="sort-tab">New & Popular</div>
+                <div class="sort-tab">Top sellers</div>
+                <div class="sort-tab">Top rated</div>
+                <div class="sort-tab">Most Recent</div>
+            </div>
+
+            <div class="tag-list">
+                <span class="tag-item">Dating Sim</span>
+                <span class="tag-item">Story Rich</span>
+                <span class="tag-item">Horror</span>
+                <span class="tag-item">Romance</span>
+                <span class="tag-item">Psychological Horror</span>
+                <span class="tag-item">Visual Novel</span>
+                <span class="tag-item">Fantasy</span>
+                <span class="tag-item">Creepy</span>
+                <span class="tag-item">Short</span>
+                <span class="tag-item">Pixel Art</span>
+                <span class="tag-item">(View all tags)</span>
+            </div>
+
+            <div class="game-cards">
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150?text=Dungeon+Raid" alt="Dungeon Raid" class="game-card-image">
+                    <div class="game-card-content">
+                        <h3 class="game-card-title">Dungeon Raid</h3>
+                        <p class="game-card-creator">Dungeon, cards, hunger<br>4Cats</p>
+                        <p class="game-card-info">Card Game<br>Play in browser</p>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150?text=CR33P" alt="CR33P" class="game-card-image">
+                    <div class="game-card-content">
+                        <h3 class="game-card-title">CR33P</h3>
+                        <p class="game-card-creator">Trusting strangers on the internet is...<br>Frogcake</p>
+                        <p class="game-card-info">Visual Novel<br>Play in browser</p>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150?text=Death+Loop" alt="Death Loop" class="game-card-image">
+                    <div class="game-card-content">
+                        <h3 class="game-card-title">Death Loop</h3>
+                        <p class="game-card-creator">Inspired by Danganronpa and other d...<br>Hopeful Light</p>
+                        <p class="game-card-info">Visual Novel</p>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://via.placeholder.com/250x150?text=House+of+Noctus" alt="The House of Noctus" class="game-card-image">
+                    <div class="game-card-content">
+                        <h3 class="game-card-title">The House of Noctus</h3>
+                        <p class="game-card-creator">A 18+ Dark Vampire Romance. Some...<br>Silk Fox</p>
+                        <p class="game-card-info">Interactive Fiction</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
